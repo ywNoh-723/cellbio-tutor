@@ -5,7 +5,7 @@ const CH = {
   17: {n: "세포골격", en: "Cytoskeleton", q: "세포는 어떻게 모양을 버티고, 움직이고, 물질을 나르는가?", src: "ESCELLBIO5 Ch17 (전창덕)"},
   18: {n: "세포분열 주기", en: "The Cell-Division Cycle", q: "언제 복제하고 어떻게 나누며, 필요 없는 세포는 어떻게 스스로 죽는가?", src: "ecb5e Ch18 Lecture 1·2"},
   19: {n: "유성생식과 유전", en: "Sexual Reproduction & Genetics", q: "감수분열은 어떻게 다양성을 만들고 멘델 법칙을 설명하는가?", src: "Ch19 Part 1·2 handout"},
-  20: {n: "세포 공동체", en: "Tissues, Stem Cells & Cancer", q: "세포는 어떻게 조직을 이루고, 줄기세포로 유지되는가?", src: "Ch20 Part 1 (ECM·junctions v2), Part 2 (stem cells)"}
+  20: {n: "세포 공동체", en: "Tissues, Stem Cells & Cancer", q: "세포는 어떻게 조직을 이루고, 줄기세포로 유지되며, 규칙이 깨지면 어떻게 암이 되는가?", src: "Ch20 Part 1 (ECM·junctions v2), Part 2 (stem cells), Part 3 (cancer)"}
 };
 
 const SECS = [
@@ -474,7 +474,7 @@ const SECS = [
   "재생 방식: 상시 줄기세포(장, 피부, 혈액) / 필요 시 성숙세포가 다시 분열(간) / 거의 없음(뉴런, 심근).",
   "**줄기세포**: 말단분화되지 않았고 평생 분열 가능, 딸세포는 줄기세포로 남거나 분화로 진행. **말단분화 세포**: 특수 기능, 더 이상 분열 안 함(G0).",
   "**전구세포(precursor)**가 몇 번 분열해 출력 증폭: n회 → 2ⁿ(5회 → 32). 줄기세포는 드물게 분열 → 돌연변이 누적이 적음. 수십 년 돌연변이를 품을 수 있는 건 줄기세포.",
-  "**장 crypt**: 바닥의 Wnt → 분열 유지, 위쪽 Wnt 없음 → 분화. Wnt가 계속 켜지면? → 암(Part 3 예고).",
+  "**장 crypt**: 바닥의 Wnt → 분열 유지, 위쪽 Wnt 없음 → 분화. Wnt가 계속 켜지면? → APC 상실 → 대장암(Part 3).",
   "**Lgr5⁺ 줄기세포 하나 + niche 신호(Wnt, EGF) + 기저막 젤 → crypt–villus organoid**. Lineage tracing: 표지한 줄기세포 하나의 자손이 crypt 전체를 채움. **Niche** = 줄기세포를 줄기세포로 유지하는 국소 신호와 기질(기저막 포함).",
   "**표피**: 기저층 줄기세포 → 위로 → 꼭대기에서 keratin 가득한 죽은 세포 탈락.",
   "**조혈모세포(HSC)**: 골수, multipotent → 모든 혈구. 실험(Till & McCulloch, 1961): 방사선 조사 쥐 + 소수 골수세포 → 비장 집락(각각 세포 하나에서) 안에 여러 혈구(→ **다능성**), 집락 세포가 다른 쥐에서 새 집락(→ **자기재생**).",
@@ -501,19 +501,68 @@ const SECS = [
  trap:["ES/iPS는 **pluripotent**(태반 불가), 수정란만 **totipotent**.","iPS 4인자 중 종양 위험 = **Myc**."],
  src:"Ch20 Part 2: ES cells · therapeutic vs reproductive cloning · Dolly · iPS · Yamanaka figure · potency · organoids · microcephaly · gut organoids"},
 
-{id:"c20-cancer", ch:20, s:"암 (Part 3 예고)", t:"암: 지금까지의 연결이 무너질 때", en:"Cancer (preview, textbook-based)",
- sum:"Part 3 슬라이드는 폴더에 없어 교과서 ECB 5e와 Part 1·2의 예고를 바탕으로 정리했다. 암은 증식·생존·부착 조절이 한꺼번에 무너진 결과다.",
+{id:"c20-cancer", ch:20, s:"암세포·전이·진화", t:"암: 규칙을 벗어난 세포 하나", en:"Cancer cells, metastasis, and tumor evolution",
+ sum:"암세포는 지나치게 증식하고 기저막을 넘어 침윤한다. 암 사망의 대부분은 전이 때문이다. 정상 돌연변이 속도로는 부족해 유전체 불안정성이 필요하고, 돌연변이와 선택이 반복되며 종양이 진화한다.",
+ flow:["돌연변이 (드라이버 1개)","증식 이점","클론 확장","세포 수 증가 → 다음 돌연변이","유전체 불안정성이 가속","기저막 침윤 (악성)","혈관 진입 → 전이 (1/1000 미만 성공)"],
  pts:[
-  "**종양유전자(oncogene)**: 기능획득, 우성(예: Ras 항상 ON, Myc 과발현). **종양억제유전자**: 기능상실, 두 사본 모두 잃어야(예: Rb, p53, APC).",
-  "**Wnt가 꺼지지 않으면**: 장 crypt 세포가 계속 분열 → 대장암. APC(Wnt 경로 억제 단백질) 돌연변이가 대장암의 흔한 첫 단계.",
-  "**부착 의존성 상실**: 정상 세포는 기질에서 떨어지면 죽지만 암세포는 생존(integrin 신호, Ch20 Part 1).",
-  "**E-cadherin 상실 → EMT 유사 변화 → 침윤·전이**.",
-  "**체크포인트·apoptosis 회피**: p53 돌연변이(암의 약 절반), Bcl2 과발현.",
-  "**유전체 불안정성**: SAC 결함 → aneuploidy(Ch18).",
-  "암은 여러 돌연변이가 수년에 걸쳐 쌓이는 진화 과정 → 오래 사는 줄기세포가 기원이 되기 쉬움."
+  "**양성(benign)**: 자라지만 제자리에 머묾 → 수술로 대개 완치. **악성(malignant)**: 주변 조직을 침윤하고 퍼짐(**전이, metastasis**).",
+  "악성의 첫 관문 = **기저막(basal lamina)**을 뚫는 것 (Part 1 연결).",
+  "**전이가 암 사망의 대부분**. 그러나 매우 비효율적: 혈류에 들어간 세포 중 **1000개 중 1개 미만**만 전이 병소를 만든다. **E-cadherin 상실**이 세포를 떼어낸다(EMT, Part 1 연결).",
+  "**암은 노화의 병**: 평생 약 **10¹⁶번** 세포분열, 한 분열에서 특정 유전자가 돌연변이될 확률 약 **10⁻⁶**. 한 번의 돌연변이로 충분하면 발생률이 나이에 정비례(직선)해야 하지만, 실제로는 **나이의 약 6제곱**으로 증가 → Armitage & Doll(1954): **6–7단계**의 돌연변이가 필요.",
+  "**유전체 불안정성**: 정상 돌연변이율로는 드라이버 여러 개를 모으기 어렵다 → 안전장치가 고장 나야 한다. 복제(정확한 polymerase·교정) / 수선(mismatch repair, 이중가닥 절단 수선) / 체크포인트(DNA 손상 시 정지) / 유사분열(SAC·cohesin·separase) / 정상 분리. 유전 예: **BRCA1/2** 수선 결함 → 유방암·난소암 위험.",
+  "암세포 핵형: 색이 섞인 염색체(**전좌**), 여분·결손 사본(**이수성**) → 체세포에서 일어난 비분리 (Ch19 연결).",
+  "**종양은 돌연변이 + 선택으로 진화**: 변이(돌연변이) → 성장 이점(선택) → 클론 확장 → 세포가 많아져 다음 돌연변이 → 완전 악성까지 반복 (체내의 다윈 진화).",
+  "**종양은 늦게 발견된다**: 만져지는 가장 작은 종양 ≈ **10⁹ 세포(약 1 cm)** = 이미 약 **30회 배가**. 그래서 **검진**(대장내시경, 유방촬영술)으로 용종·작은 종양을 일찍 찾는다."
  ],
- trap:["이 섹션은 강의자료 미포함(교과서 기반). 12/8 강의 내용을 확인해 보충할 것."],
- src:"교과서 보충 (ECB 5e Ch20 Cancer) + Ch20 Part 1·2의 'Part 3 link' 예고"}
+ tbl:{cap:"유전체 불안정성의 원인 = 고장 난 안전장치", h:["불안정성 원인","고장 난 안전장치 (Ch18·Ch6)"], r:[["DNA 복제 결함","정확한 polymerase, 교정(proofreading)"],["DNA 수선 결함","Mismatch repair, 이중가닥 절단 수선"],["체크포인트 결함","DNA 손상 시 정지"],["유사분열 오류","Spindle checkpoint, cohesin, separase"],["비정상 염색체 수","올바른 분리"]]},
+ trap:["양성 vs 악성의 기준은 크기가 아니라 **침윤(기저막 통과)** 여부.","발생률이 나이에 **비례**가 아니라 **거듭제곱(약 6제곱)**으로 증가 → 여러 단계가 필요하다는 증거.","전이는 흔한 사망 원인이지만 과정 자체는 **비효율적**(1/1000 미만)."],
+ src:"Ch20 Part 3: benign vs malignant · metastasis · disease of old age (Armitage & Doll) · genetic instability · karyotype · tumor evolution · found late"},
+
+{id:"c20-cancergenes", ch:20, s:"종양유전자·종양억제유전자", t:"암 유전자: 고장 난 가속 페달과 브레이크", en:"Oncogenes and tumor suppressor genes",
+ sum:"원종양유전자가 기능획득 돌연변이로 종양유전자가 되면 한 사본으로 충분하다(우성). 종양억제유전자는 두 사본을 모두 잃어야 한다(열성, two-hit). 대표가 Ras(인간 암의 30%)와 p53(약 절반)이다.",
+ flow:["원종양유전자 (정상 가속 페달)","점 돌연변이 · 증폭 · 재배열","종양유전자 (항상 ON, 한 사본으로 충분)","+ 종양억제유전자 1차 타격 (유전 또는 체세포)","2차 타격 (상실·결실·돌연변이·침묵화)","브레이크 완전 소실"],
+ pts:[
+  "**종양유전자(oncogene)** = 눌린 채 고정된 가속 페달: 돌연변이 사본 **하나로 충분** → **우성**, 기능획득(GOF).",
+  "**종양억제유전자(tumor suppressor)** = 고장 난 브레이크: **두 사본 모두** 잃어야 → **열성**, 기능상실(LOF). (Ch19: GOF → 우성, LOF → 열성)",
+  "**원종양유전자 → 종양유전자** 세 가지 기능획득: **점 돌연변이**(Ras 항상 ON) / **증폭**(HER2, 유방암) / **재배열**(Bcr-Abl, 만성골수성백혈병 CML). 결과는 모두 활성 증가, 단백질 증가, 또는 새 단백질.",
+  "**Two-hit**: 2차 타격 방식 = 염색체 전체 상실 · 결실 · 돌연변이 · 후성유전적 침묵화. **유전성 망막모세포종**: 모든 세포에 이미 한 타격 → **양쪽 눈, 어린 나이**. **산발성**: 한 세포에 두 타격 필요 → **한쪽 눈, 늦게**.",
+  "**암 돌연변이가 노리는 핵심 경로**: 증식(Rb 경로, Ch18) · DNA 손상 반응(p53 → p21, Ch18) · 생존(apoptosis 차단, 예: Bcl2 과활성, Ch18) · 성장(세포가 커지고 영양소를 더 흡수).",
+  "**Ras는 스위치, 암은 그것을 ON에 끼운다**: RTK → adaptor → Ras-GEF → Ras-GTP(ON). 정상이면 Ras가 스스로 GTP를 가수분해(Ras-GAP이 도움) → OFF. 인간 암의 **30%**가 Ras 활성화 돌연변이 → **GTPase 활성 파괴** → 스스로 꺼지지 못함. 활성이 늘어나므로 한 사본으로 충분(우성).",
+  "**p53은 손상된 세포가 DNA를 복제하기 전에 멈춘다**: DNA 손상 → kinase가 p53 인산화 → 분해 안 되고 축적 → **p21** 전사 → p21이 G1/S-Cdk·S-Cdk 억제 → G1 정지·수선. 인간 암의 **약 절반**이 p53 돌연변이.",
+  "**p53이 없으면** 손상된 DNA를 그대로 복제 → 돌연변이·염색체 손상 누적 → 유전체 불안정성을 키운다. 생각해 볼 것: p53 결손 종양은 방사선에 어떻게 반응할까? (손상을 받아도 멈추거나 죽지 않음)"
+ ],
+ tbl:{cap:"원종양유전자를 종양유전자로 바꾸는 세 가지 변화", h:["변화","예","결과"], r:[["점 돌연변이","Ras","항상 ON (GTPase 상실)"],["유전자 증폭","HER2 (유방암)","단백질 과다"],["염색체 재배열","Bcr-Abl (CML)","새 융합 단백질"]]},
+ trap:["Ras 돌연변이는 **GTPase 활성 상실** → 꺼지지 못함. 'Ras가 GTP를 못 붙잡는다'가 아님.","유전성 망막모세포종도 세포 수준에서는 **열성**(두 사본 상실 필요), 가계 수준에서는 우성처럼 보인다.","Ras ≈ 30%, p53 ≈ 50%: 숫자 혼동 주의."],
+ src:"Ch20 Part 3: two classes of cancer genes · proto-oncogene → oncogene · two hits (retinoblastoma) · core pathways · Ras switch · p53"},
+
+{id:"c20-colon", ch:20, s:"대장암·APC·Wnt", t:"대장암: Wnt가 꺼지지 않을 때", en:"Colorectal cancer: APC, β-catenin, and stepwise progression",
+ sum:"장을 재생시키는 Wnt 신호가 APC 상실로 꺼지지 않으면 대장암의 첫 단계가 된다. 대장암은 APC → Ras → p53 순서로 수십 년에 걸쳐 진행하므로 용종 단계에서 제거해 예방할 수 있다.",
+ flow:["정상 상피","APC 상실 → 작은 용종","Ras 활성화 → 큰 용종","p53 상실 → 침윤성 암","(수십 년, 드라이버 하나씩)"],
+ pts:[
+  "**APC는 Wnt 경로를 꺼둔다**: Wnt가 없으면 APC 복합체가 **β-catenin**을 분해. **APC 상실** → β-catenin 안정 → Wnt 표적 유전자 ON → 증식. 줄기세포 신호가 **영원히 꺼지지 않는 것** (Part 2 질문의 답).",
+  "**가족성 선종성 용종증(FAP)**: APC 한 사본을 물려받음 → 모든 대장 세포가 이미 1타격 → 많은 세포에서 2차 타격 → **수천 개의 용종**. 용종 하나 = 너무 많은 crypt. 망막모세포종과 같은 논리.",
+  "**단계적 진행**: 정상 상피 → APC 상실(작은 용종) → Ras 활성화(큰 용종) → p53 상실(침윤성 암). **수십 년**이 걸리며 드라이버가 하나씩 쌓인다.",
+  "**예방**: 대장내시경에서 용종을 떼어낸다 (암이 되기 전에 단계를 끊음).",
+  "**Wnt 경로는 양쪽 끝 어디서든 고장 날 수 있다**: β-catenin 기능획득(분해 저항) 또는 APC 기능상실 → 결과는 같다(Wnt ON).",
+  "한 줄 요약: **장 상피를 재생시키는 Wnt 신호가, APC를 잃으면 대장암을 일으킨다** (Ch20 전체를 꿰는 실)."
+ ],
+ tbl:{cap:"대장암의 핵심 유전자: 가속 페달 둘, 브레이크 셋", h:["유전자","분류","돌연변이의 결과"], r:[["Ras","원종양유전자","항상 활성 → 지속적 성장 신호"],["β-catenin","원종양유전자","분해 저항 → Wnt 경로 ON"],["APC","종양억제유전자","crypt에서 과다 증식"],["p53","종양억제유전자","DNA 손상 세포가 계속 분열"],["Brca1, Brca2","종양억제유전자","손상 DNA가 수선되지 않음"]]},
+ trap:["APC는 **종양억제유전자**, β-catenin은 **원종양유전자**: 같은 경로, 반대 방향의 돌연변이.","진행 순서 **APC → Ras → p53** (작은 용종 → 큰 용종 → 침윤)."],
+ src:"Ch20 Part 3: APC keeps Wnt off · FAP · stepwise progression · cancer-critical genes in colorectal cancer"},
+
+{id:"c20-cancerprev", ch:20, s:"암 위험·예방·치료", t:"암의 위험 요인, 예방, 면역치료", en:"Cancer risk, prevention, statistics, and immunotherapy",
+ sum:"흡연이 가장 큰 단일 위험 요인이고, 감염(H. pylori, B형간염, HPV)은 백신·치료로 줄일 수 있다. 유전자는 그대로인데 한국의 암 순위는 24년 사이 뒤집혔다. 생존을 가르는 것은 암 종류보다 전이 여부다.",
+ pts:[
+  "**흡연**: 미국 30세 이상 성인에서 가장 큰 단일 요인, 다른 요인과 비교 불가(AACR 2022). 한국 남성 기여위험도 2009 → 2015: 감염 24.5% → 약 12%(▼), 흡연 20.9% → 약 23%(▲) → **6년 사이 역전**. H. pylori 제균과 B형간염 백신이 감염 기여를 절반으로 낮췄다.",
+  "**생활습관**: 미국 암의 약 **1/5**이 과체중·비만, 신체활동 부족, 나쁜 식이, 과음 때문. 식이: 섬유질 30 g↑, 과일·채소 400 g↑, 적색육 주 350–500 g 이하, 가공육 최소화. 규칙적 활동은 9종 암 위험↓, 음주는 6종 암 위험↑(적을수록 좋다).",
+  "**HPV 백신**: 암을 일으킬 수 있는 HPV **13종**, Gardasil 9는 그중 7종 포함 9종을 막음. 9–45세 남녀, 15세 미만 2회·15세 이상 3회. 영국 12–13세 접종군에서 자궁경부암 **87% 감소**(Falcaro, Lancet 2021). 기전: **E6 → p53 분해, E7 → Rb 불활성화** (Ch18 연결).",
+  "**한국 암 발생 순위 1999 → 2023**: 위암 1→5위, 간암 2→7위, 자궁경부암 3→11위(▼: 제균·검진·염장식품 감소, B형간염 백신·항바이러스, HPV 백신·세포검사). 전립선암 9→1위(남성), 유방암 5→4위(▲: 고령화·서구화 식습관·비만·출산력 변화·검진). 전립선암 발생자 1,454명 → 22,640명(**15.6배**). 내려간 암 = 환경요인 제거, 올라간 암 = 고령화가 드러낸 결과.",
+  "**발생 순위 ≠ 위험 순위**: 5년 상대생존율(2019–2023) 갑상선 100.2%, 전립선 96.9%, 유방 94.7%, 위 78.6%, 폐 42.5%, 간 40.4%, 췌장 17.0%. 병기별: 국한 92.7% · 국소 진행 75.6% · **원격 전이 27.8%**. 췌장암은 48.5%가 이미 원격 전이로 발견, 그 경우 생존율 2.4%. 폐암 16.6% → 42.5%(2001–05 대비)로 개선 가능.",
+  "**면역관문 억제제**: T세포의 억제 분자를 막는 항체로 면역의 브레이크를 푼다. 작동 이유: 돌연변이가 암세포를 **이물처럼** 보이게 함 → **돌연변이가 많은 종양일수록 잘 반응**. 2018 노벨상: Allison(**CTLA-4**), Honjo(**PD-1**)."
+ ],
+ tbl:{cap:"한국 암 발생 순위 변화 (1999 → 2023)", h:["암종","1999","2023","무엇이 바뀌었나"], r:[["위암","1위","5위 ▼","H. pylori 제균·검진·염장식품 감소"],["간암","2위","7위 ▼","B형간염 백신·항바이러스 치료"],["자궁경부암","3위","11위 ▼","HPV 백신·세포검사 (여성)"],["전립선암","9위","1위 ▲","고령화·식습관 서구화·비만 (남성)"],["유방암","5위","4위 ▲","출산력 변화·비만·검진"]]},
+ trap:["HPV: **E6 → p53**, **E7 → Rb** (짝 바꿔 내는 문제 주의).","생존을 가르는 것은 암 **종류**보다 **전이 여부**(국한 92.7% vs 원격 27.8%).","CTLA-4 = Allison, PD-1 = Honjo."],
+ src:"Ch20 Part 3: risk factors (AACR 2022, 국가암정보센터) · risk reduction · HPV vaccine · 국가암등록통계 2023 · survival · immune checkpoint · Chapter 20 summary"}
 ];
 
 /* 단원을 가로지르는 연결 (a → b) */
@@ -542,9 +591,17 @@ const LINKS = [
  {a:"c18-checkpoint", b:"c20-renewal", w:"G0·말단분화 세포 vs 계속 분열하는 줄기세포"},
  {a:"c18-apoptosis", b:"c20-renewal", w:"조직 유지 = 분열과 apoptosis·탈락의 균형"},
  {a:"c16-intra", b:"c20-pluripotent", w:"전사인자가 세포 정체성을 정한다 → 4인자로 iPS 재프로그래밍"},
- {a:"c16-rtk", b:"c20-cancer", w:"Ras·Myc 기능획득 = 종양유전자, iPS의 Myc 종양 위험"},
- {a:"c18-checkpoint", b:"c20-cancer", w:"Rb·p53 상실 = 종양억제유전자의 기능상실"},
- {a:"c20-renewal", b:"c20-cancer", w:"Wnt가 계속 켜지면 crypt 세포가 멈추지 않는다 (APC)"},
+ {a:"c16-rtk", b:"c20-cancergenes", w:"Ras GTPase 상실 = 꺼지지 않는 스위치 (인간 암의 30%), 우성 종양유전자"},
+ {a:"c18-checkpoint", b:"c20-cancergenes", w:"p53 → p21 → Cdk OFF, Rb 경로: 암이 노리는 핵심 브레이크"},
+ {a:"c20-renewal", b:"c20-colon", w:"Wnt가 계속 켜지면 crypt 세포가 멈추지 않는다 (APC 상실 → 대장암)"},
+ {a:"c19-linkage", b:"c20-cancergenes", w:"GOF → 우성(종양유전자), LOF → 열성(종양억제유전자, two-hit)"},
+ {a:"c18-m", b:"c20-cancer", w:"SAC·cohesin·separase 고장 → 이수성, 유전체 불안정성"},
+ {a:"c19-meiosis", b:"c20-cancer", w:"비분리가 체세포에서 일어나면 암세포의 비정상 핵형"},
+ {a:"c18-apoptosis", b:"c20-cancergenes", w:"Bcl2 과활성으로 apoptosis 차단 = 생존 경로 돌연변이"},
+ {a:"c18-checkpoint", b:"c20-cancerprev", w:"HPV E6 → p53 분해, E7 → Rb 불활성화"},
+ {a:"c20-cancergenes", b:"c20-colon", w:"APC·p53 two-hit, Ras 활성화가 대장암 단계마다 하나씩"},
+ {a:"c20-cancer", b:"c20-cancerprev", w:"전이 여부가 생존을 가른다 (국한 92.7% vs 원격 27.8%)"},
+ {a:"c20-pluripotent", b:"c20-cancergenes", w:"iPS 4인자의 Myc = 종양유전자 → 종양 위험"},
  {a:"c20-junctions", b:"c20-pluripotent", w:"오가노이드는 actin belt 접기처럼 스스로 상피를 접는다"},
  {a:"c17-mt", b:"c17-cilia", w:"Centriole(9 triplet)이 basal body가 되어 섬모를 키운다"},
  {a:"c19-meiosis", b:"c19-mendel", w:"상동 분리 = 분리의 법칙, 무작위 배향 = 독립의 법칙"},
@@ -556,7 +613,7 @@ const PATHS = [
  {t:"성장인자에서 DNA 복제까지", d:"분열 결정은 밖에서 온 신호로 시작된다", steps:[["Mitogen","c16-rtk"],["RTK 이량체화·인산화","c16-rtk"],["Ras–GTP","c16-rtk"],["Raf→Mek→Erk","c16-rtk"],["Cyclin D 전사","c18-checkpoint"],["G1-Cdk → Rb 인산화","c18-checkpoint"],["E2F → S기 유전자","c18-checkpoint"],["Origin 발화","c18-s"]]},
  {t:"신경 자극에서 근수축까지", d:"Ca²⁺ 신호가 세포골격 모터를 켠다", steps:[["활동전위","c16-principles"],["T-tubule Ca²⁺ 통로","c17-muscle"],["SR Ca²⁺ 방출","c17-muscle"],["Ca²⁺–troponin","c16-ip3"],["Tropomyosin 이동","c17-muscle"],["Myosin II 주기","c17-muscle"],["Sarcomere 단축","c17-muscle"]]},
  {t:"복제된 염색체가 나뉘기까지", d:"같은 장치를 유사분열과 감수분열이 다르게 쓴다", steps:[["S기 cohesin","c18-s"],["M-Cdk: 응축·핵막 붕괴","c18-m"],["방추사(동적 불안정성)","c17-mt"],["Kinetochore 장력","c18-m"],["SAC 해제 → APC/C","c18-m"],["Securin 분해 → separase","c18-m"],["감수분열: cohesin 2단계","c19-meiosis"],["멘델 법칙","c19-mendel"]]},
- {t:"DNA 손상의 두 갈래", d:"멈추고 고치거나, 깔끔하게 죽는다", steps:[["DNA 손상","c18-checkpoint"],["p53 안정화","c18-checkpoint"],["p21 → Cdk OFF (수선)","c18-cdk"],["또는 Bax/Bak 활성","c18-apoptosis"],["Cytochrome c → caspase-9","c18-apoptosis"],["p53 돌연변이 → 암","c20-cancer"]]},
+ {t:"DNA 손상의 두 갈래", d:"멈추고 고치거나, 깔끔하게 죽는다", steps:[["DNA 손상","c18-checkpoint"],["p53 안정화","c18-checkpoint"],["p21 → Cdk OFF (수선)","c18-cdk"],["또는 Bax/Bak 활성","c18-apoptosis"],["Cytochrome c → caspase-9","c18-apoptosis"],["p53 돌연변이 → 암","c20-cancergenes"]]},
  {t:"기질에서 세포골격까지", d:"조직의 힘은 세포 밖 섬유와 안쪽 섬유가 이어져 전달된다", steps:[["Collagen","c20-ecm"],["Fibronectin","c20-ecm"],["Integrin","c20-ecm"],["Actin (focal adhesion)","c17-actin"],["부착 → 생존 신호","c18-apoptosis"],["Cadherin–keratin (desmosome)","c20-junctions"],["Keratin IF","c17-if"]]},
- {t:"줄기세포에서 암까지", d:"재생을 돕는 신호가 고장 나면 암이 된다", steps:[["Wnt 신호","c20-renewal"],["Crypt 줄기세포 분열","c20-renewal"],["전구세포 증폭","c20-renewal"],["분화·탈락","c20-renewal"],["Wnt 계속 ON (APC)","c20-cancer"],["E-cadherin 상실·침윤","c20-junctions"]]}
+ {t:"줄기세포에서 암까지", d:"재생을 돕는 신호가 고장 나면 암이 된다", steps:[["Wnt 신호","c20-renewal"],["Crypt 줄기세포 분열","c20-renewal"],["전구세포 증폭","c20-renewal"],["분화·탈락","c20-renewal"],["APC 상실 → Wnt 계속 ON","c20-colon"],["Ras 활성 → 큰 용종","c20-cancergenes"],["p53 상실 → 침윤","c20-colon"],["E-cadherin 상실·기저막 통과","c20-cancer"],["전이","c20-cancer"]]}
 ];

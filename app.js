@@ -141,7 +141,7 @@ function renderMap() {
     return `<tr><td><button class="lk" style="${cc(a.ch)}" data-go="${a.id}">${a.ch} · ${esc(a.s)}</button></td><td><button class="lk" style="${cc(b.ch)}" data-go="${b.id}">${b.ch} · ${esc(b.s)}</button></td><td>${esc(l.w)}</td></tr>`; }).join("");
   el.innerHTML = `
   <h2>다섯 단원은 하나의 이야기다</h2>
-  <p class="lead">신호를 받으면(16) 세포골격이 모양과 운동을 바꾸고(17), 분열을 결정해 복제·분리하며(18), 생식세포는 감수분열로 다양성을 만든다(19). 세포들은 기질과 접합으로 조직을 이루고 줄기세포로 유지된다(20). 단원 카드를 누르면 그 단원 학습으로 이동합니다.</p>
+  <p class="lead">신호를 받으면(16) 세포골격이 모양과 운동을 바꾸고(17), 분열을 결정해 복제·분리하며(18), 생식세포는 감수분열로 다양성을 만든다(19). 세포들은 기질과 접합으로 조직을 이루고 줄기세포로 유지되며, 이 규칙이 깨지면 암이 된다(20). 단원 카드를 누르면 그 단원 학습으로 이동합니다.</p>
   <div class="story">${story}</div>
   <div class="mapgrid">
     <div><div class="chord" id="chord"></div>
@@ -220,6 +220,7 @@ function renderStudy() {
      ${s.flow ? `<h3>흐름</h3><div class="flow">${s.flow.map(f => `<span class="s">${fmt(f)}</span>`).join("")}</div>` : ""}
      <h3>핵심 정리</h3><ul class="pts">${s.pts.map(p => `<li>${fmt(p)}</li>`).join("")}</ul>
      ${tbl}
+     ${figsHTML(s)}
      ${s.trap ? `<div class="trap"><h4>시험 포인트 · 헷갈리는 곳</h4><ul>${s.trap.map(t => `<li>${fmt(t)}</li>`).join("")}</ul></div>` : ""}
      ${ls.length ? `<div class="links"><h4>다른 섹션과의 연결</h4><ul class="cx">${ls.map(l => { const o = SEC[l.o]; return `<li><button data-go="${o.id}" style="${cc(o.ch)}"><span class="chtag">${l.d} Ch.${o.ch} ${esc(o.s)}</span><span class="why">${esc(l.w)}</span></button></li>`; }).join("")}</ul></div>` : ""}
      <div class="row actions"><button class="btn pri" data-qsec="${s.id}">이 섹션 퀴즈 ${qn.length}문제${qt ? ` · 정답률 ${Math.round(qc / qt * 100)}%` : ""}</button>
@@ -231,6 +232,43 @@ function renderStudy() {
   $("#secSel").addEventListener("change", e => go(e.target.value));
   $("#doneBtn").addEventListener("click", () => { D.done = done ? D.done.filter(x => x !== s.id) : [...D.done, s.id]; save(); renderStudy(); });
 }
+
+/* ============ FIGURES ============ */
+function figsHTML(s) {
+  const F = (typeof FIGS !== "undefined" && FIGS[s.id]) || [];
+  if (!F.length) return "";
+  return `<section class="figs"><h3>강의 그림 <span class="muted">${F.length}개 · 누르면 크게 보기</span></h3>
+    ${F.map((g, i) => `<figure class="fig"><button class="figbtn" data-fig="${i}" aria-label="그림 ${i + 1} 크게 보기"><img src="${g.f}" alt="${esc(g.c)}" loading="lazy" decoding="async" width="${g.w}" height="${g.h}"></button>
+      <figcaption><b>그림 ${i + 1}</b> ${esc(g.c)}<span class="figsrc">${esc(g.s)}</span></figcaption></figure>`).join("")}</section>`;
+}
+const LB = { list: [], i: 0 };
+function lbShow(i) {
+  const g = LB.list[i]; if (!g) return; LB.i = i;
+  $("#lbImg").src = g.f; $("#lbImg").alt = g.c; $("#lbCap").textContent = `그림 ${i + 1}. ${g.c}`;
+  $("#lbN").textContent = `${i + 1} / ${LB.list.length}`;
+  $("#lbPrev").disabled = i === 0; $("#lbNext").disabled = i === LB.list.length - 1;
+  $("#lbBody").scrollTo(0, 0);
+}
+function lbOpen(list, i) {
+  const d = $("#lb"); LB.list = list; lbZoom(false); lbShow(i);
+  if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+}
+function lbZoom(on) { $("#lb").classList.toggle("zoom", on); $("#lbZoom").setAttribute("aria-pressed", on); $("#lbZoom").textContent = on ? "화면에 맞추기" : "원본 크기"; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fig]"); if (!b) return;
+  lbOpen(FIGS[S.sec] || [], +b.dataset.fig);
+});
+(function initLB() {
+  const d = $("#lb"); if (!d) return;
+  const close = () => { d.close ? d.close() : d.removeAttribute("open"); };
+  $("#lbX").onclick = close;
+  $("#lbPrev").onclick = () => lbShow(LB.i - 1);
+  $("#lbNext").onclick = () => lbShow(LB.i + 1);
+  $("#lbZoom").onclick = () => lbZoom(!d.classList.contains("zoom"));
+  $("#lbImg").onclick = () => lbZoom(!d.classList.contains("zoom"));
+  d.addEventListener("click", e => { if (e.target === d) close(); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") lbShow(LB.i - 1); if (e.key === "ArrowRight") lbShow(LB.i + 1); });
+})();
 
 /* ============ QUIZ ============ */
 function pool() {

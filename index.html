@@ -36,10 +36,12 @@
   <section id="v-quiz" hidden></section>
   <section id="v-notes" hidden></section>
 </main>
+<dialog id="lb" aria-label="그림 크게 보기"><div class="lb-bar"><p id="lbCap"></p><button class="btn sm" id="lbZoom" aria-pressed="false">원본 크기</button><button class="btn sm" id="lbX" aria-label="닫기">닫기</button></div><div class="lb-body" id="lbBody"><img id="lbImg" alt=""></div><div class="lb-nav"><button class="btn sm" id="lbPrev">← 이전</button><span id="lbN"></span><button class="btn sm" id="lbNext">다음 →</button></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="restoreIn" accept="application/json,.json" hidden>
 <script src="content.js"></script>
 <script src="quiz.js"></script>
+<script src="figs.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|usercontent/.test(location.hostname)) {
